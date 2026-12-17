@@ -398,23 +398,27 @@ html:not(.dark-theme) .who{text-shadow:0 0 6px rgba(227,233,242,.95),0 0 14px rg
 .ldr-lab{position:absolute;left:0;right:0;top:34px;text-align:center;font-weight:800;font-size:23px;line-height:1.15;opacity:0}
 .ldr-lab.c-must{color:var(--gc,#e11d2a)}
 .ldr-lab.c-no{opacity:0;color:#8a8798}
-.ldr-lab.fly{animation:ldrfly .75s cubic-bezier(.2,1.2,.35,1) forwards}
+.ldr-lab.fly{animation:ldrfly .6s cubic-bezier(.2,1.2,.35,1) forwards}
 @keyframes ldrfly{0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}55%{opacity:1}100%{opacity:1;transform:none}}
-.ldr-fg{position:absolute;left:0;top:0;width:40px;height:40px;z-index:20;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));transform:translate(60%,150%);transition:transform .7s cubic-bezier(.4,.1,.2,1),opacity .3s;opacity:0}
+.ldr-fg{position:absolute;left:0;top:0;width:40px;height:40px;z-index:20;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));transform:translate(60%,150%);transition:transform .6s cubic-bezier(.35,0,.2,1),opacity .25s;opacity:0}
 .ldr-fg.on{opacity:1}
-.ldr-fg.tap{animation:ldrtap .38s ease-out}
-@keyframes ldrtap{0%{scale:1}40%{scale:.82}100%{scale:1}}
+.ldr-fg svg{display:block;width:100%;height:100%}
+.ldr-fg.tap svg{animation:ldrtap .38s ease-out}
+@keyframes ldrtap{0%{transform:scale(1)}40%{transform:scale(.82)}100%{transform:scale(1)}}
 .ldr-ring{position:absolute;z-index:19;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid currentColor;border-radius:50%;opacity:0;pointer-events:none}
 .ldr-ring.go{animation:ldrring .6s ease-out}
 @keyframes ldrring{0%{opacity:.8;transform:scale(.3)}100%{opacity:0;transform:scale(1.7)}}
 .ldr-on .legend{display:none}
+#ldr-scrim{position:fixed;inset:0;background:rgba(6,6,9,.9);opacity:0;transition:opacity .6s ease;z-index:900;pointer-events:none}
+#ldr-scrim.on{opacity:1}
+.ldr-on .ldr{position:relative;z-index:901;color:#f4f4f7}
 .rise{opacity:0;animation:ldrrise .75s cubic-bezier(.2,.85,.25,1) forwards;animation-delay:calc(var(--i,0)*45ms)}
 @keyframes ldrrise{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.rise{animation:none;opacity:1}}
 .ldr-track{height:3px;background:rgba(128,128,128,.28);width:min(100%,260px)}
 .ldr-fill{height:100%;width:0;background:var(--accent,#e11d2a);transition:width .25s linear}
 .ldr-txt{font-weight:600;font-size:12px;letter-spacing:.04em;opacity:.55;margin-top:-6px}
-@media (prefers-reduced-motion:reduce){.ldr-fg{transition:none}.ldr-fg.tap,.ldr-ring.go{animation:none}.ldr-lab.fly{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.ldr-fg{transition:none}.ldr-fg.tap svg,.ldr-ring.go{animation:none}.ldr-lab.fly{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -438,7 +442,7 @@ html:not(.dark-theme) .who{text-shadow:0 0 6px rgba(227,233,242,.95),0 0 14px rg
     </div>
   </header>
 
-  <div id="content"><div class="ldr" role="status" aria-live="polite"><div class="ldr-stage" id="ldr-stage" data-p="0"><div class="ldr-s1">Как выбрать репертуар?</div><div class="ldr-s2"><div class="ldr-lab" id="ldr-lab"></div><div class="ldr-demo" id="ldr-demo"><div class="song s-pop ldr-btns" id="ldr-song"><div class="seg" aria-hidden="true"><button data-v="no"><span class="dot"></span></button><button data-v="maybe"><span class="dot h"></span></button><button data-v="must"><span class="dot f"></span><span class="bico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" /></svg></span></button></div></div><div class="ldr-ring" id="ldr-ring"></div><svg class="ldr-fg" id="ldr-fg" viewBox="0 0 24 24" fill="#fff" stroke="#0b0b0d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5"/><path d="M11 11.5v-2a1.5 1.5 0 1 1 3 0v2.5"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"/></svg></div></div></div><div class="ldr-track"><div class="ldr-fill" id="ldr-fill"></div></div><div class="ldr-txt">Загружаем репертуар</div></div></div>
+  <div id="content"><div class="ldr" role="status" aria-live="polite"><div class="ldr-stage" id="ldr-stage" data-p="0"><div class="ldr-s1">Как выбрать песню?</div><div class="ldr-s2"><div class="ldr-lab" id="ldr-lab"></div><div class="ldr-demo" id="ldr-demo"><div class="song s-pop ldr-btns" id="ldr-song"><div class="seg" aria-hidden="true"><button data-v="no"><span class="dot"></span></button><button data-v="maybe"><span class="dot h"></span></button><button data-v="must"><span class="dot f"></span><span class="bico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" /></svg></span></button></div></div><div class="ldr-ring" id="ldr-ring"></div><div class="ldr-fg" id="ldr-fg"><svg viewBox="0 0 24 24" fill="#fff" stroke="#0b0b0d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5"/><path d="M11 11.5v-2a1.5 1.5 0 1 1 3 0v2.5"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"/></svg></div></div></div></div><div class="ldr-track"><div class="ldr-fill" id="ldr-fill"></div></div><div class="ldr-txt">Загружаем репертуар</div></div></div>
   <div class="finish" id="finish" hidden>
     <h2 id="finish-title">Всё отметили?</h2>
     <p id="finish-sum"></p>
@@ -631,7 +635,7 @@ const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 
 // ── прогресс: ползёт до 92%, на 100% прыгает, когда каталог получен ──
 let _ldrT = null, _ldrV = 0, _ldrS = null, _ldrK = [], _ldrT0 = 0
-const LDR_MIN = 10500 // экран с обучением показываем минимум один полный цикл
+const LDR_MIN = 9400 // экран с обучением показываем минимум один полный цикл
 function ldrSet(v) {
   _ldrV = v
   const f = document.getElementById('ldr-fill')
@@ -650,9 +654,11 @@ function ldrDo(st) {
   const btn = demo.querySelector('[data-v="' + st.v + '"]'); if (!btn) return
   const d = demo.getBoundingClientRect(), b = btn.getBoundingClientRect()
   const x = b.left - d.left + b.width / 2, y = b.top - d.top + b.height / 2
+  // палец сначала проявляется на месте, и только потом едет, чтобы не было рывка
+  const fresh = !fg.classList.contains('on')
   fg.classList.add('on')
-  void fg.offsetWidth
-  fg.style.transform = 'translate(' + (x - 14) + 'px,' + (y - 4) + 'px)'
+  const wait = fresh ? 280 : 0, mv = 600
+  _ldrK.push(setTimeout(() => { fg.style.transform = 'translate(' + (x - 14) + 'px,' + (y - 4) + 'px)' }, wait))
   _ldrK.push(setTimeout(() => {
     fg.classList.remove('tap'); void fg.offsetWidth; fg.classList.add('tap')
     ring.style.left = x + 'px'; ring.style.top = y + 'px'
@@ -666,7 +672,7 @@ function ldrDo(st) {
     lab.className = 'ldr-lab ' + (st.cls || '')
     lab.textContent = st.cap
     void lab.offsetWidth; lab.classList.add('fly')
-  }, 720))
+  }, wait + mv))
 }
 function ldrCycle() {
   const song = document.getElementById('ldr-song'), lab = document.getElementById('ldr-lab'), fg = document.getElementById('ldr-fg')
@@ -677,19 +683,22 @@ function ldrCycle() {
     // палец прячем и мгновенно ставим на старт, чтобы он не летел обратно через экран
     fg.classList.remove('on'); fg.style.transition = 'none'
     const m = document.querySelector('#ldr-demo [data-v="must"]'), dm = document.getElementById('ldr-demo')
-    if (m && dm) { const d = dm.getBoundingClientRect(), b = m.getBoundingClientRect(); fg.style.transform = 'translate(' + (b.left - d.left + b.width / 2 - 14) + 'px,' + (b.top - d.top + b.height / 2 + 50) + 'px)' }
+    if (m && dm) { const d = dm.getBoundingClientRect(), b = m.getBoundingClientRect(); fg.style.transform = 'translate(' + (b.left - d.left + b.width / 2 - 14) + 'px,' + (b.top - d.top + b.height / 2 + 36) + 'px)' }
     void fg.offsetWidth; setTimeout(() => { fg.style.transition = '' }, 60)
   }
-  LDR_STEPS.forEach((st, i) => _ldrK.push(setTimeout(() => ldrDo(st), 500 + i * 2600)))
+  LDR_STEPS.forEach((st, i) => _ldrK.push(setTimeout(() => ldrDo(st), 500 + i * 2200)))
 }
 function ldrStart() {
   _ldrT0 = Date.now(); document.documentElement.classList.add('ldr-on')
+  let sc = document.getElementById('ldr-scrim')
+  if (!sc) { sc = document.createElement('div'); sc.id = 'ldr-scrim'; document.body.appendChild(sc) }
+  requestAnimationFrame(() => requestAnimationFrame(() => sc.classList.add('on')))
   clearInterval(_ldrT); clearInterval(_ldrS); _ldrK.forEach(clearTimeout); _ldrK = []
   ldrSet(0)
   const stage = document.getElementById('ldr-stage')
   _ldrT = setInterval(() => ldrSet(_ldrV + (92 - _ldrV) * 0.05), 120)
   _ldrK.push(setTimeout(() => stage && (stage.dataset.p = '1'), 150))
-  _ldrK.push(setTimeout(() => { if (stage) stage.dataset.p = '2'; ldrCycle(); _ldrS = setInterval(ldrCycle, 8800) }, 2500))
+  _ldrK.push(setTimeout(() => { if (stage) stage.dataset.p = '2'; ldrCycle(); _ldrS = setInterval(ldrCycle, 8200) }, 2500))
 }
 async function ldrFinish() {
   const left = LDR_MIN - (Date.now() - _ldrT0)
@@ -707,11 +716,11 @@ function ldrRise() {
     el.addEventListener('animationend', () => { el.classList.remove('rise'); el.style.removeProperty('--i') }, { once: true })
   })
 }
-function ldrStop() { document.documentElement.classList.remove('ldr-on'); clearInterval(_ldrT); clearInterval(_ldrS); _ldrK.forEach(clearTimeout); _ldrK = [] }
+function ldrStop() { document.documentElement.classList.remove('ldr-on'); const _sc = document.getElementById('ldr-scrim'); if (_sc) { _sc.classList.remove('on'); setTimeout(() => _sc.remove(), 700) }; clearInterval(_ldrT); clearInterval(_ldrS); _ldrK.forEach(clearTimeout); _ldrK = [] }
 
 async function load() {
   const box = document.getElementById('content')
-  box.innerHTML = '<div class="ldr" role="status" aria-live="polite"><div class="ldr-stage" id="ldr-stage" data-p="0"><div class="ldr-s1">Как выбрать репертуар?</div><div class="ldr-s2"><div class="ldr-lab" id="ldr-lab"></div><div class="ldr-demo" id="ldr-demo"><div class="song s-pop ldr-btns" id="ldr-song"><div class="seg" aria-hidden="true"><button data-v="no"><span class="dot"></span></button><button data-v="maybe"><span class="dot h"></span></button><button data-v="must"><span class="dot f"></span><span class="bico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" /></svg></span></button></div></div><div class="ldr-ring" id="ldr-ring"></div><svg class="ldr-fg" id="ldr-fg" viewBox="0 0 24 24" fill="#fff" stroke="#0b0b0d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5"/><path d="M11 11.5v-2a1.5 1.5 0 1 1 3 0v2.5"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"/></svg></div></div></div><div class="ldr-track"><div class="ldr-fill" id="ldr-fill"></div></div><div class="ldr-txt">Загружаем репертуар</div></div>'
+  box.innerHTML = '<div class="ldr" role="status" aria-live="polite"><div class="ldr-stage" id="ldr-stage" data-p="0"><div class="ldr-s1">Как выбрать песню?</div><div class="ldr-s2"><div class="ldr-lab" id="ldr-lab"></div><div class="ldr-demo" id="ldr-demo"><div class="song s-pop ldr-btns" id="ldr-song"><div class="seg" aria-hidden="true"><button data-v="no"><span class="dot"></span></button><button data-v="maybe"><span class="dot h"></span></button><button data-v="must"><span class="dot f"></span><span class="bico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" /></svg></span></button></div></div><div class="ldr-ring" id="ldr-ring"></div><div class="ldr-fg" id="ldr-fg"><svg viewBox="0 0 24 24" fill="#fff" stroke="#0b0b0d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5"/><path d="M11 11.5v-2a1.5 1.5 0 1 1 3 0v2.5"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"/></svg></div></div></div></div><div class="ldr-track"><div class="ldr-fill" id="ldr-fill"></div></div><div class="ldr-txt">Загружаем репертуар</div></div>'
   ldrStart()
   try {
     let data
